@@ -1,0 +1,10 @@
+@PACKAGE_INIT@
+
+include(CMakeFindDependencyMacro)
+find_dependency(keel)
+
+include("${CMAKE_CURRENT_LIST_DIR}/keel_hwinfoTargets.cmake")
+if(TARGET keel::keel_hwinfo AND NOT TARGET keel::hwinfo)
+    add_library(keel::hwinfo ALIAS keel::keel_hwinfo)
+endif()
+check_required_components(keel_hwinfo)
